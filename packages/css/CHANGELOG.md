@@ -1,5 +1,11 @@
 # varvara-css
 
+## 0.11.0
+
+### Minor Changes
+
+- a5d6b71: Added the `va-block` component, which joins any components into one piece with a single shared border. Use `va-block--horizontal` for a row of even columns, or `--va-block-columns` for any column layout. It replaces `va-button-group` for new layouts.
+
 ## 0.10.1
 
 ### Patch Changes

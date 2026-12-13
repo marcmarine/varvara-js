@@ -1,5 +1,12 @@
 # varvara-typedoc-theme
 
+## 0.3.16
+
+### Patch Changes
+
+- Updated dependencies [a5d6b71]
+  - varvara-css@0.11.0
+
 ## 0.3.15
 
 ### Patch Changes
