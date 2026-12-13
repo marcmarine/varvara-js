@@ -25,7 +25,11 @@ const inheritable = (defaultsCss: string, css: string): string => {
   )
 }
 
-const codeBlockStylesheet = (() => {
+let codeBlockStylesheet: CSSStyleSheet | undefined
+
+// Built on first use: `CSSStyleSheet` doesn't exist outside the browser (Node/SSR)
+const getStylesheet = (): CSSStyleSheet => {
+  if (codeBlockStylesheet) return codeBlockStylesheet
   const sheet = new CSSStyleSheet()
   sheet.replaceSync(
     inheritable(
@@ -40,8 +44,13 @@ const codeBlockStylesheet = (() => {
       code { white-space: pre-wrap !important; }`,
     ),
   )
+  codeBlockStylesheet = sheet
   return sheet
-})()
+}
+
+// Importing in Node/SSR must not throw: there's no `HTMLElement` to extend there
+const BaseElement: typeof HTMLElement =
+  globalThis.HTMLElement ?? (class {} as unknown as typeof HTMLElement)
 
 interface Block {
   code: string
@@ -51,7 +60,7 @@ interface Block {
   value: string
 }
 
-class CodeBlock extends HTMLElement {
+class CodeBlock extends BaseElement {
   private shadow: ShadowRoot
   private codeElement!: HTMLElement
   private languageButton!: HTMLButtonElement
@@ -73,7 +82,7 @@ class CodeBlock extends HTMLElement {
   constructor() {
     super()
     this.shadow = this.attachShadow({ mode: 'open' })
-    this.shadow.adoptedStyleSheets = [codeBlockStylesheet]
+    this.shadow.adoptedStyleSheets = [getStylesheet()]
   }
 
   connectedCallback() {
@@ -242,7 +251,7 @@ class CodeBlock extends HTMLElement {
   }
 }
 
-if (!customElements.get('va-code-block')) {
+if (globalThis.customElements && !customElements.get('va-code-block')) {
   customElements.define('va-code-block', CodeBlock)
 }
 
