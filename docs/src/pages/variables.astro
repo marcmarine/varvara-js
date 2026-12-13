@@ -1,7 +1,6 @@
 ---
 import { getEntry, render } from 'astro:content'
 import ContentNavigation from '../components/ContentNavigation.astro'
-import Table from '../components/CustomTable.astro'
 import Layout from '../layouts/Page.astro'
 
 const entry = await getEntry('docs', 'variables')
@@ -20,7 +19,7 @@ const links = headings
 ---
 
 <Layout items={links} backHref="/">
-  <Content components={{ table: Table }} />
+  <Content />
   <ContentNavigation
     items={[
       { href: '/get-started', text: 'Get started' },

@@ -1,6 +1,6 @@
 import { type CollectionEntry, getCollection } from 'astro:content'
 import type { APIRoute, GetStaticPaths } from 'astro'
-import { markdownResponse, mdxToMarkdown } from '../../lib/mdx-to-markdown'
+import { markdownResponse } from '../../lib/markdown-response'
 
 export const getStaticPaths = (async () => {
   const components = await getCollection('components')
@@ -11,4 +11,4 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths
 
 export const GET: APIRoute<CollectionEntry<'components'>> = ({ props }) =>
-  markdownResponse(mdxToMarkdown(props.body ?? ''))
+  markdownResponse(props.body)

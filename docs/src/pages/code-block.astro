@@ -1,0 +1,76 @@
+---
+import { getEntry, render } from 'astro:content'
+import CodeBlock from '../components/CodeBlock.astro'
+import Example from '../components/Example.astro'
+import PackageVersion from '../components/PackageVersion.astro'
+import Layout from '../layouts/Base.astro'
+
+const entry = await getEntry('docs', 'code-block')
+if (entry === undefined) {
+  return Astro.redirect('/404')
+}
+
+const { Content } = await render(entry)
+
+const GITHUB_URL = 'https://github.com/marcmarine/varvara-js/tree/main/packages/code-block'
+
+const escapeHtml = (code: string) =>
+  code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+const DEMO_CODE = `<details class="va-collapse">
+  <summary>
+    <strong>The purpose of thought</strong>
+  </summary>
+  <p>
+    We can attain wisdom by three ways: first, by way of experience,
+    this is the most difficult way; second, by way of imitation,
+    this is the easiest way; and third by way of meditation,
+    and this is the noblest way.
+  </p>
+  <p>Confucius</p>
+</details>`
+
+const DEMO_FALLBACK_CODE = `<va-code-block>
+  <pre><code class="language-html">${escapeHtml(DEMO_CODE)}</code></pre>
+</va-code-block>`
+---
+
+<Layout>
+  <header class="grid col-start-1 grid-rows-subgrid row-start-1 row-end-4 relative z-10 bg-grid-left bg-grid-right">
+    <div class="pt-8 mb-8 max-w-4xl mx-auto !sticky top-0">
+      <h1 class="mb-0">Code Block <PackageVersion package="va-code-block" /></h1>
+      <p>Styled with <a href="/" class="va-link">Varvara CSS</a> <PackageVersion /></p>
+      <p>A reusable Web Component that renders code blocks with syntax highlighting and a copy button.</p>
+      <label class="mb-4">
+        <span>Technology</span>
+        <select class="va-select">
+          <option value="web" selected>Web Components</option>
+          <option value="react" disabled>React (Coming soon)</option>
+        </select>
+      </label>
+      <div class="flex flex-col items-start gap-1">
+        <a href="#demo" class="va-link">Demo</a>
+        <a href="#installation" class="va-link">Installation</a>
+        <a href="#usage" class="va-link">Usage</a>
+        <a href="#multiple-languages" class="va-link">Multiple languages</a>
+        <a href="#attributes" class="va-link">Attributes</a>
+        <a href="#events" class="va-link">Events</a>
+        <a href="#styling" class="va-link">Styling</a>
+        <a href="#supported-languages" class="va-link">Supported languages</a>
+        <a href={GITHUB_URL} class="va-link mt-auto">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <main class="bg-grid-left bg-grid-right overflow-hidden">
+    <div class="pt-8 mb-20 [&>va-code-block]:block [&>va-code-block]:mb-6">
+      <div id="demo">
+        <Example>
+          <CodeBlock slot="preview" class="block w-full" language="html" code={DEMO_CODE} />
+          <CodeBlock language="html" code={DEMO_FALLBACK_CODE} />
+        </Example>
+      </div>
+      <div class="mb-3 px-2 p-1 text-yellow-300 bg-yellow-900">This component is in an early development stage. Check the <a href="https://github.com/marcmarine/varvara-js/releases?q=va-code-block&expanded=true" class="va-link">CHANGELOG.md</a> to stay up to date with the latest changes.</div>
+      <Content />
+    </div>
+  </main>
+</Layout>

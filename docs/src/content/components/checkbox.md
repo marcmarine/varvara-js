@@ -2,11 +2,6 @@
 title: Checkbox
 ---
 
-import CodeBlock from '../../components/CodeBlock.astro'
-import Example from '../../components/Example.astro'
-import Checkbox from '../../components/lib/checkbox'
-export const Component = () => <Checkbox />
-
 # Button
 
 ## Variables
@@ -22,27 +17,15 @@ export const Component = () => <Checkbox />
 
 ## Default
 
-<Example component={Component}>
-  <CodeBlock code={`<input class="va-checkbox" type="checkbox" />`} language="html" />
-</Example>
+```html preview
+<input class="va-checkbox" type="checkbox" />
+```
 
 ## With Label
 
-<Example
-  component={() => (
-    <label>
-      <span>Checkbox</span>
-      <input class="va-checkbox" type="checkbox" />
-    </label>
-)}
-
->
-
-  <CodeBlock
-    code={`<label>
-    <span>Checkbox</span>
-    <input class="va-checkbox" type="checkbox" />
-  </label>`}
-    language="html"
-  />
-</Example>
+```html preview
+<label>
+  <span>Checkbox</span>
+  <input class="va-checkbox" type="checkbox" />
+</label>
+```

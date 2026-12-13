@@ -2,12 +2,6 @@
 title: Get started
 ---
 
-import Blockquote from '../../components/Blockquote.astro'
-
-export const components = {
-  blockquote: Blockquote
-}
-
 # Get started
 
 **Varvara CSS** is implemented using simple class names and easily customizable with CSS Variables.
@@ -20,7 +14,9 @@ You can use it alongside Tailwind CSS and with any JavaScript framework.
 
 To use Varvara CSS with Tailwind CSS, first install the package:
 
-<va-code-block language="bash" text="npm i varvara-css"></va-code-block>
+```bash
+npm i varvara-css
+```
 
 Make sure [Tailwind CSS](https://tailwindcss.com/docs/installation) is already configured in your project.
 
@@ -28,9 +24,11 @@ Make sure [Tailwind CSS](https://tailwindcss.com/docs/installation) is already c
 
 Import the variables and components into Tailwind's layers in your main stylesheet, so utilities can override component styles:
 
-<va-code-block language="css" text={`@import 'tailwindcss';
+```css
+@import 'tailwindcss';
 @import 'varvara-css/variables' layer(base);
-@import 'varvara-css/components' layer(components);`}></va-code-block>
+@import 'varvara-css/components' layer(components);
+```
 
 You can also register it as a plugin with `@plugin 'varvara-css';`.
 
@@ -40,12 +38,14 @@ You can also register it as a plugin with `@plugin 'varvara-css';`.
 
 Add the plugin to your `tailwind.config.js`:
 
-<va-code-block language="js" text={`import varvara from 'varvara-css'
+```js
+import varvara from 'varvara-css'
 
 module.exports = {
     plugins: [varvara]
     // ...
-}`}></va-code-block>
+}
+```
 
 ### NPM
 
@@ -53,11 +53,15 @@ You can also integrate Varvara CSS into your own CSS build process.
 
 Install the package:
 
-<va-code-block language="bash" text="npm i varvara-css"></va-code-block>
+```bash
+npm i varvara-css
+```
 
 Then import it into your stylesheet:
 
-<va-code-block language="css" text={`@import 'varvara-css/css';`}></va-code-block>
+```css
+@import 'varvara-css/css';
+```
 
 > [!TIP]
 > An @import rule must be defined at the top of the stylesheet
@@ -66,11 +70,15 @@ Then import it into your stylesheet:
 
 For quick setups, you can load Varvara CSS directly from a CDN:
 
-<va-code-block language="css" text={`@import url('https://unpkg.com/varvara-css');`}></va-code-block>
+```css
+@import url('https://unpkg.com/varvara-css');
+```
 
 Or include it in your HTML:
 
-<va-code-block language="html" text={`<link href="https://unpkg.com/varvara-css" rel="stylesheet" type="text/css" />`}></va-code-block>
+```html
+<link href="https://unpkg.com/varvara-css" rel="stylesheet" type="text/css" />
+```
 
 Both methods include all CSS variables and components.
 
@@ -80,25 +88,28 @@ Once installed Varvara CSS, copy and paste [components](/components) classes to 
 
 Simply add a component class like this:
 
-<va-code-block language="html" text={`<button class="va-button">Example button</button>`}></va-code-block>
+```html
+<button class="va-button">Example button</button>
+```
 
 ## Customize
 
 Each component already has its own CSS variables, with basic properties such as padding, background color, border, etc... You can modify to customize it.
 
-<va-code-block language="css" text={`.va-button {
+```css
+.va-button {
     --va-button-font-size: var(--va-font-size-2);
     --va-button-padding: var(--va-space-3);
     --va-button-border-width: var(--va-border-width);
     --va-button-border-color: var(--va-border-color);
     --va-button-background-color: var(--va-background-color-default);
-}`}></va-code-block>
+}
+```
 
 Also you can override the styles if you prefer:
 
-<va-code-block
-  text={`.va-button {
-    font-family: 'Rubik Variable', sans-serif;
-  }`}
-  language="css"
-></va-code-block>
+```css
+.va-button {
+  font-family: 'Rubik Variable', sans-serif;
+}
+```

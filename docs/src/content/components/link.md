@@ -2,11 +2,6 @@
 title: Link
 ---
 
-import CodeBlock from '../../components/CodeBlock.astro'
-import Example from '../../components/Example.astro'
-import Link from '../../components/lib/link'
-export const Component = () => <Link />
-
 # Link
 
 ## Variables
@@ -18,22 +13,16 @@ export const Component = () => <Link />
 
 ## Default
 
-<Example component={Component}>
-  <CodeBlock code={`<a href="#" class="va-link">Link</a>`} language="html" />
-</Example>
+```html preview
+<a href="#" class="va-link">Link</a>
+```
 
 ## Current
 
 Use `aria-current` to mark the link that points to the current page.
 
-<Example
-  component={() => (
-    <a href="#" class="va-link" aria-current="page">
-      Link
-    </a>
-  )}
->
-  <CodeBlock code={`<a href="#" class="va-link" aria-current="page">Link</a>`} language="html" />
-</Example>
+```html preview
+<a href="#" class="va-link" aria-current="page">Link</a>
+```
 
 > **Deprecated:** `va-link--active` will be removed in 1.0. Use `aria-current` instead.

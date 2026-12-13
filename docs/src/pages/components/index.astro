@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content'
 import ContentNavigation from '../../components/ContentNavigation.astro'
 import Layout from '../../layouts/Page.astro'
+import { firstPreview } from '../../lib/docs-markdown'
 
 const allComponents = await getCollection('components')
 
@@ -9,10 +10,6 @@ const links = allComponents.map((entry) => ({
   text: entry.data.title,
   href: `/components/${entry.id}`,
 }))
-
-const components: any[] = Object.values(
-  import.meta.glob('../../content/components/*.mdx', { eager: true }),
-)
 ---
 
 <Layout items={[...links, {text: 'Code Block', href: '/code-block'}].sort((a, b) => a.text.localeCompare(b.text))} backHref="/">
@@ -21,10 +18,10 @@ const components: any[] = Object.values(
     {
       allComponents.map((entry) => {
         const { data, id } = entry
-        const { Component }: any = components.find(item => item.frontmatter.title === data.title)
+        const preview = firstPreview(entry.body ?? '')
         return (
           <div class="va-card">
-            <div class="va-card__body aspect-video grid place-content-center bg-black/10">{Component ? <Component /> : <h2>{data.title}</h2>}</div>
+            <div class="va-card__body aspect-video grid place-content-center bg-black/10">{preview ? <Fragment set:html={preview} /> : <h2>{data.title}</h2>}</div>
             <div class="va-card__actions">
               <a href={`/components/${id}`} class="va-button">
                 {data.title}

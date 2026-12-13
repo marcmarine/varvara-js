@@ -2,11 +2,6 @@
 title: Icon
 ---
 
-import CodeBlock from '../../components/CodeBlock.astro'
-import Example from '../../components/Example.astro'
-import Icon from '../../components/lib/icon'
-export const Component = () => <Icon />
-
 # Icon
 
 ## Variables
@@ -20,6 +15,6 @@ export const Component = () => <Icon />
 
 ## External
 
-<Example component={Component}>
-  <CodeBlock code={`<i class="va-icon va-icon--external"></i>`} language="html" />
-</Example>
+```html preview
+<i class="va-icon va-icon--external"></i>
+```

@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content'
 import type { APIRoute } from 'astro'
-import { markdownResponse, SITE_URL } from '../lib/mdx-to-markdown'
+import { markdownResponse } from '../lib/markdown-response'
 
 export const GET: APIRoute = async () => {
   const components = await getCollection('components')
@@ -13,6 +13,6 @@ export const GET: APIRoute = async () => {
 
 Every Varvara CSS component, as plain class names. Each page lists the component's CSS variables and example markup.
 
-${links.map(({ title, href }) => `- [${title}](${SITE_URL}${href})`).join('\n')}
+${links.map(({ title, href }) => `- [${title}](${href})`).join('\n')}
 `)
 }

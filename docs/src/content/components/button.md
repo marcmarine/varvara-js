@@ -2,11 +2,6 @@
 title: Button
 ---
 
-import CodeBlock from '../../components/CodeBlock.astro'
-import Example from '../../components/Example.astro'
-import Button from '../../components/lib/button'
-export const Component = () => <Button />
-
 # Button
 
 ## Variables
@@ -21,35 +16,23 @@ export const Component = () => <Button />
 
 ## Default
 
-<Example component={Component}>
-  <CodeBlock code={`<button class="va-button">Example button</button>`} language="html" />
-</Example>
+```html preview
+<button class="va-button">Example button</button>
+```
 
 ## Action
 
-<Example
-  component={() => (
-    <button class="va-button va-button--action">Example button</button>
-  )}
->
-
-<CodeBlock code={`<button class="va-button va-button--action">Example button</button>`} language="html" />
-
-</Example>
+```html preview
+<button class="va-button va-button--action">Example button</button>
+```
 
 ## Pressed
 
 Use `aria-pressed="true"` for toggle buttons that are currently on.
 
-<Example
-  component={() => (
-    <button class="va-button" aria-pressed="true">Example button</button>
-  )}
->
-
-<CodeBlock code={`<button class="va-button" aria-pressed="true">Example button</button>`} language="html" />
-
-</Example>
+```html preview
+<button class="va-button" aria-pressed="true">Example button</button>
+```
 
 > **Deprecated:** `va-button--active` will be removed in 1.0. Use `aria-pressed="true"` instead.
 
@@ -57,15 +40,9 @@ Use `aria-pressed="true"` for toggle buttons that are currently on.
 
 Use the `disabled` attribute. For elements that don't support it, such as links styled as buttons, use `aria-disabled="true"`. Also remove the link's `href`: the styles only block mouse clicks, not keyboard activation.
 
-<Example
-  component={() => (
-    <button class="va-button" disabled>Example button</button>
-  )}
->
-
-<CodeBlock code={`<button class="va-button" disabled>Example button</button>
-<a class="va-button" aria-disabled="true">Example link</a>`} language="html" />
-
-</Example>
+```html preview
+<button class="va-button" disabled>Example button</button>
+<a class="va-button" aria-disabled="true">Example link</a>
+```
 
 > **Deprecated:** `va-button--disabled` will be removed in 1.0. Use the `disabled` attribute or `aria-disabled="true"` instead.

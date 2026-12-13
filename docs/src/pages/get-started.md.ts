@@ -1,8 +1,5 @@
 import { getEntry } from 'astro:content'
 import type { APIRoute } from 'astro'
-import { markdownResponse, mdxToMarkdown } from '../lib/mdx-to-markdown'
+import { markdownResponse } from '../lib/markdown-response'
 
-export const GET: APIRoute = async () => {
-  const entry = await getEntry('docs', 'index')
-  return markdownResponse(mdxToMarkdown(entry?.body ?? ''))
-}
+export const GET: APIRoute = async () => markdownResponse((await getEntry('docs', 'index'))?.body)
