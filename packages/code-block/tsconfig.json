@@ -25,6 +25,6 @@
     "noUnusedParameters": false,
     "noPropertyAccessFromIndexSignature": false
   },
-  "include": ["index.ts", "types.d.ts"],
+  "include": ["index.ts", "react.ts", "types.d.ts"],
   "exclude": ["node_modules", "dist"]
 }

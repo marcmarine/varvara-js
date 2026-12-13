@@ -255,4 +255,10 @@ if (globalThis.customElements && !customElements.get('va-code-block')) {
   customElements.define('va-code-block', CodeBlock)
 }
 
+declare global {
+  interface HTMLElementTagNameMap {
+    'va-code-block': CodeBlock
+  }
+}
+
 export { CodeBlock as VaCodeBlock }

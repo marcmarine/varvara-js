@@ -14,12 +14,17 @@
   "module": "./dist/index.js",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.umd.cjs"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts"
     }
   },
   "devDependencies": {
     "@types/bun": "latest",
+    "@types/react": "^19.3.3",
     "varvara-css": "workspace:*",
     "vite": "^6.3.5",
     "vite-plugin-dts": "^4.5.4"

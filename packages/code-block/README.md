@@ -86,6 +86,16 @@ el.setAttribute('text', 'console.log("hello")')
 el.setAttribute('language', 'js')
 ```
 
+### TypeScript
+
+The package includes its types. `document.querySelector('va-code-block')` and `document.createElement('va-code-block')` return a `VaCodeBlock` without any extra setup.
+
+To use the element in React's JSX with typed attributes, import the React types once in your project (they only contain types, nothing is added to the bundle):
+
+```ts
+import type {} from 'va-code-block/react'
+```
+
 ## API
 
 ### Attributes

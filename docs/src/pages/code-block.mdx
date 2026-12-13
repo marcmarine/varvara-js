@@ -55,6 +55,8 @@ export const DYNAMIC_UPDATES_CODE = `const el = document.querySelector('va-code-
 el.setAttribute('text', 'console.log("hello")')
 el.setAttribute('language', 'js')`
 
+export const REACT_TYPES_CODE = `import type {} from 'va-code-block/react'`
+
 export const EVENT_CODE = `el.addEventListener('change', (event) => {
   console.log(event.detail.value)
 })`
@@ -169,6 +171,14 @@ The copy button copies the active block. Without JavaScript, all blocks remain r
 The component reacts to changes in its attributes and in its child content, so you can update it after the initial render:
 
 <CodeBlock class="block mb-6" language="js" code={DYNAMIC_UPDATES_CODE} />
+
+### TypeScript
+
+The package includes its types. `document.querySelector('va-code-block')` and `document.createElement('va-code-block')` return a `VaCodeBlock` without any extra setup.
+
+To use the element in React's JSX with typed attributes, import the React types once in your project (they only contain types, nothing is added to the bundle):
+
+<CodeBlock class="block mb-6" language="ts" code={REACT_TYPES_CODE} />
 
 ## Attributes
 
