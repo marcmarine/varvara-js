@@ -1,5 +1,17 @@
 # va-code-block
 
+## 0.5.0
+
+### Minor Changes
+
+- 458d178: The element is now `display: block` by default, and the new `fill` attribute stretches it to the height of its container and scrolls the code inside.
+- 44931e0: Added the `actions`, `language-button` and `copy-button` parts to style the actions bar and its buttons with `::part()`.
+- ec5a7c0: Added types for the element: `va-code-block` is declared in `HTMLElementTagNameMap`, and `va-code-block/react` adds it to React's JSX.
+
+### Patch Changes
+
+- 7d82d34: Fixed importing the package in Node/SSR: the stylesheet is now created on first use, and the element is only registered when `customElements` exists.
+
 ## 0.4.0
 
 ### Minor Changes
