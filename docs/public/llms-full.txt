@@ -2,7 +2,7 @@
 
 Varvara CSS is a tiny (~3KB gzip) library of prebuilt UI components: plain class names, zero JS, customized entirely through CSS variables. It is intentionally brutalist — square corners everywhere (no border-radius variable exists), 1px solid borders, no box-shadows, monochrome by default. Reference version below: **0.9.5**. Homepage: https://varvara.js.org. GitHub: https://github.com/marcmarine/varvara-js.
 
-This file gathers the class names, markup patterns, and variable reference from the docs site into a single plain-text file for LLMs/agents. The component pages themselves also serve their code samples as static HTML (`<pre><code>` inside `<va-code-block>`), readable without JavaScript.
+This file gathers the class names, markup patterns, and variable reference from the docs site into a single plain-text file for LLMs/agents. The docs pages are also available as Markdown by adding `.md` to their URL (for example https://varvara.js.org/components/button.md), and the HTML pages serve their code samples as static `<pre><code>` inside `<va-code-block>`, readable without JavaScript.
 
 ## Install
 

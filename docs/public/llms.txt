@@ -4,26 +4,26 @@
 
 Varvara CSS ships prebuilt UI components as plain CSS classes. It can be used standalone or alongside Tailwind CSS, with any JavaScript framework. Install via CDN (`@import url('https://unpkg.com/varvara-css');`) or npm (`npm i varvara-css`).
 
-Code samples on component pages are rendered as static `<pre><code>` inside a `<va-code-block>` element, so the example markup is readable without JavaScript. Every docs page is also available as Markdown by adding `.md` to its URL (for example `/components/button.md`); the links below point to those versions. See `llms-full.txt` for the full class names, markup shapes, and variable reference in a single plain-text file.
+Code samples on component pages are rendered as static `<pre><code>` inside a `<va-code-block>` element, so the example markup is readable without JavaScript. The docs pages are also available as Markdown by adding `.md` to their URL (for example `/components/button.md`); the links below point to those versions. See `llms-full.txt` for the full class names, markup shapes, and variable reference in a single plain-text file.
 
 ## Docs
 
 - [Get started](https://varvara.js.org/get-started.md): Installation via CDN or npm, basic usage.
 - [CSS Variables](https://varvara.js.org/variables.md): Full reference of border, icon, color, typography, and spacing variables.
 - [Components](https://varvara.js.org/components.md): Index of every component, with links to each component page.
-- [Button](https://varvara.js.org/components/button.md)
-- [Button Group](https://varvara.js.org/components/button-group.md)
-- [Card](https://varvara.js.org/components/card.md)
-- [Checkbox](https://varvara.js.org/components/checkbox.md)
-- [Collapse](https://varvara.js.org/components/collapse.md)
-- [Icon](https://varvara.js.org/components/icon.md)
-- [Input](https://varvara.js.org/components/input.md)
-- [Link](https://varvara.js.org/components/link.md)
-- [Loading](https://varvara.js.org/components/loading.md)
-- [Select](https://varvara.js.org/components/select.md)
-- [Table](https://varvara.js.org/components/table.md)
+- [Button](https://varvara.js.org/components/button.md): `va-button` on `<button>` or `<a>`; `va-button--action` variant, `aria-pressed` toggle and disabled states.
+- [Button Group](https://varvara.js.org/components/button-group.md): `va-button-group` stacks buttons vertically; `va-button-group--horizontal` for a row, and groups can be nested.
+- [Card](https://varvara.js.org/components/card.md): `va-card` container with `va-card__body`, `va-card__title` and `va-card__actions` parts.
+- [Checkbox](https://varvara.js.org/components/checkbox.md): `va-checkbox` on `<input type="checkbox">`, alone or inside a `<label>`.
+- [Collapse](https://varvara.js.org/components/collapse.md): `va-collapse` on `<details>`/`<summary>`; nestable with automatic indentation, `aria-current` for navigation trees.
+- [Icon](https://varvara.js.org/components/icon.md): `va-icon` with the `va-icon--external` icon.
+- [Input](https://varvara.js.org/components/input.md): `va-input` on text inputs, with label, read-only and disabled examples.
+- [Link](https://varvara.js.org/components/link.md): `va-link` on `<a>`, with `aria-current` for the current page.
+- [Loading](https://varvara.js.org/components/loading.md): `va-loading-dots` animated loading text.
+- [Select](https://varvara.js.org/components/select.md): `va-select` on a native `<select>`, alone or inside a `<label>`.
+- [Table](https://varvara.js.org/components/table.md): `va-table` on a native `<table>`.
 - [Code Block](https://varvara.js.org/code-block.md): Separate package, `<va-code-block>` custom element for syntax-highlighted snippets.
-- [Changelog](https://varvara.js.org/changelog)
+- [Changelog](https://raw.githubusercontent.com/marcmarine/varvara-js/refs/heads/main/packages/css/CHANGELOG.md): Release notes of `varvara-css`, the source of https://varvara.js.org/changelog.
 
 ## Optional
 
