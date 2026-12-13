@@ -12,6 +12,8 @@ export interface VaCodeBlockAttributes
   lang?: string
   /** `data-label` or language of the initially selected block */
   selected?: string
+  /** Stretches the block to its container and scrolls the code inside */
+  fill?: boolean
 }
 
 declare module 'react' {

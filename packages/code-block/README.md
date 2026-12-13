@@ -105,6 +105,7 @@ import type {} from 'va-code-block/react'
 | `text`     | The code snippet to display. Falls back to the child content.                                                     | `''`          |
 | `language` | Language for syntax highlighting. A block's `language-*` class takes precedence. Also available as `lang`.        | `'text'`      |
 | `selected` | Active block when there are several, matched by `data-label` or language. Updated when the user picks another one. | First block   |
+| `fill`     | Stretches the block to the height of its container and scrolls the code inside.                                   | Not set       |
 
 ### Events
 
@@ -127,6 +128,14 @@ va-code-block::part(pre-content) {
   max-height: 20rem;
   overflow: auto;
 }
+```
+
+By default the element is a block that grows with its code. To make it take up all the space of its container and scroll the code inside, add the `fill` attribute. The container needs a set height (or to be a flex or grid item with one):
+
+```html
+<div style="height: 20rem">
+  <va-code-block fill language="js" text="…"></va-code-block>
+</div>
 ```
 
 The component also inherits Varvara CSS variables and the syntax highlighting colors (`--va-token-*`) from the page, so you can set them on `:root`, on any ancestor or on the element itself:

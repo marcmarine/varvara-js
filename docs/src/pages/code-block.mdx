@@ -57,6 +57,10 @@ el.setAttribute('language', 'js')`
 
 export const REACT_TYPES_CODE = `import type {} from 'va-code-block/react'`
 
+export const FILL_CODE = `<div style="height: 20rem">
+  <va-code-block fill language="js" text="…"></va-code-block>
+</div>`
+
 export const EVENT_CODE = `el.addEventListener('change', (event) => {
   console.log(event.detail.value)
 })`
@@ -187,6 +191,7 @@ To use the element in React's JSX with typed attributes, import the React types 
 | `text`     | The code snippet to display. Falls back to the child content.                                                                | `''`          |
 | `language` | Language for syntax highlighting. A block's `language-*` class takes precedence. Also available as `lang`.                   | `'text'`      |
 | `selected` | Active block when there are several, matched by `data-label` or language. Updated when the user picks another block.         | First block   |
+| `fill`     | Stretches the block to the height of its container and scrolls the code inside.                                              | Not set       |
 
 ## Events
 
@@ -207,6 +212,10 @@ The component renders inside a shadow root. Its internal elements are exposed as
 | `select`      | The language select, shown when there are several blocks. |
 
 <CodeBlock class="block my-6" language="css" code={PART_CODE} />
+
+By default the element is a block that grows with its code. To make it take up all the space of its container and scroll the code inside, add the `fill` attribute. The container needs a set height (or to be a flex or grid item with one):
+
+<CodeBlock class="block my-6" language="html" code={FILL_CODE} />
 
 The component also inherits Varvara CSS variables and the syntax highlighting colors (`--va-token-*`) from the page, so you can set them on `:root`, on any ancestor or on the element itself:
 

@@ -35,6 +35,13 @@ const getStylesheet = (): CSSStyleSheet => {
     inheritable(
       `${scopeToHost(variablesCss)}${tokensCss}`,
       `${scopeToHost(cardCss)}${scopeToHost(buttonCss)}${selectCss}
+      :host { display: block; }
+      /* Otherwise \`display: block\` would override the page's \`[hidden]\` */
+      :host([hidden]) { display: none; }
+      /* \`fill\` stretches the block to its container and scrolls the code inside */
+      :host([fill]) { display: flex; height: 100%; min-width: 0; min-height: 0; }
+      :host([fill]) .va-card { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
+      :host([fill]) pre { flex: 1; min-height: 0; overflow: auto; }
       .va-button--action { text-align: right !important; }
       .va-select { font-family: var(--va-font-family-headings); font-weight: 500; }
       [hidden] { display: none !important; }
