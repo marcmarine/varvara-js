@@ -89,7 +89,7 @@
     );
   }
 
-  & *:not(.va-checkbox):not(svg) {
+  & *:not(.va-checkbox, .va-block, .va-block *):not(svg) {
     box-sizing: border-box;
     width: 100%;
     border-left: 0;
@@ -107,6 +107,15 @@
 
   & > va-code-block::part(card) {
     margin: calc(var(--va-card-border-width) * -1);
+  }
+
+  & > .va-block {
+    --va-_block-collapse-overlap: calc(var(--va-collapse-border-width) * -1);
+
+    /* Covered by the first row without padding */
+    border-top-color: var(--va-collapse-border-color);
+    margin: 0 var(--va-_block-collapse-overlap) var(--va-_block-collapse-overlap);
+    width: auto;
   }
 }
 

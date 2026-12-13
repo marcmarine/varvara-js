@@ -4,6 +4,8 @@ title: Button Group
 
 # Button Group
 
+> For new layouts, use [Block](/components/block): it joins any component, not only buttons, and supports columns.
+
 ## Default
 
 ```html preview

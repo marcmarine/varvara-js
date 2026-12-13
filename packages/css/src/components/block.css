@@ -1,0 +1,36 @@
+.va-block {
+  --va-_block-overlap: calc(var(--va-border-width) * -1);
+
+  /* Absorbs the overlap of the first row and column */
+  border-color: transparent;
+  border-style: solid;
+  border-width: var(--va-border-width) 0 0 var(--va-border-width);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: var(--va-block-columns, minmax(0, 1fr));
+  width: 100%;
+
+  & > * {
+    margin: var(--va-_block-overlap) 0 0 var(--va-_block-overlap);
+    position: relative; /* Paint in source order, over positioned siblings */
+  }
+}
+
+:where(.va-block > *) {
+  --va-block-columns: initial;
+  --va-inset-start: initial;
+}
+
+.va-block--horizontal {
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  grid-template-columns: none;
+}
+
+.va-block > .va-block {
+  width: auto;
+}
+
+.va-block__full {
+  grid-column: 1 / -1;
+}

@@ -104,7 +104,31 @@ Class names are exact. Reproduce the markup shape as shown, don't improvise it.
   ```
 - Height is computed from `--va-button-padding` and `--va-button-font-size`; resize by changing those two, not by adding extra padding.
 
+### Block — `.va-block`
+
+Joins any components (buttons, inputs, selects, checkboxes, other blocks) into one piece with a single shared 1px border between them. Use it instead of `.va-button-group` for new layouts.
+
+```html
+<div class="va-block">
+  <label>
+    <span>Name</span>
+    <input class="va-input" type="text" />
+  </label>
+  <div class="va-block va-block--horizontal">
+    <button class="va-button">Cancel</button>
+    <button class="va-button va-button--action">Save</button>
+  </div>
+</div>
+```
+
+- Always takes the full width of its container. Children stack vertically by default; `--horizontal` puts them in one row of even columns.
+- Columns: set `--va-block-columns` to any `grid-template-columns` value, e.g. `style="--va-block-columns: repeat(3, 1fr)"`, `1fr auto`, or `repeat(auto-fit, minmax(8rem, 1fr))`. Add `.va-block__full` to a child to span every column.
+- Padding on the block (e.g. `p-3`) leaves even space around the children. Don't set a visible `border` on the block itself; the borders come from its children.
+- Inside a `.va-collapse`, a block keeps its inner borders and draws a top border under the content above. Its children are not indented with the collapse content.
+
 ### Button group — `.va-button-group`
+
+Kept for existing layouts; prefer `.va-block`.
 
 ```html
 <div class="va-button-group va-button-group--horizontal">
@@ -183,7 +207,7 @@ A styled native `<details>`/`<summary>` — no JS/state required for basic open/
 </details>
 ```
 
-Nesting `.va-collapse` inside `.va-collapse` auto-indents up to 6 levels deep, counting collapse ancestors (wrapper elements in between don't add indentation) — no extra class needed for nested trees. Components placed directly inside a collapse (buttons, checkboxes, inputs, selects, cards, tables, button groups) are indented through the `--va-inset-start` custom property while keeping their borders full width; plain `div` and `p` elements are aligned with the summary text; read it in your own components with `padding-left: var(--va-inset-start, <default>)`. Add `aria-current` to a `<summary>` to highlight the current section.
+Nesting `.va-collapse` inside `.va-collapse` auto-indents up to 6 levels deep, counting collapse ancestors (wrapper elements in between don't add indentation) — no extra class needed for nested trees. Components placed directly inside a collapse (buttons, checkboxes, inputs, selects, cards, tables, button groups) are indented through the `--va-inset-start` custom property while keeping their borders full width, except `.va-block`, whose children keep their own padding; plain `div` and `p` elements are aligned with the summary text; read it in your own components with `padding-left: var(--va-inset-start, <default>)`. Add `aria-current` to a `<summary>` to highlight the current section.
 
 ### Table — `.va-table`
 
