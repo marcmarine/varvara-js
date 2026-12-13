@@ -118,7 +118,7 @@ Also you can override the styles if you prefer:
 
 ## Changelog
 
-For a detailed record of changes, new features, and fixes in each version, see our [`CHANGELOG.md`](https://github.com/marcmarine/varvara/blob/main/packages/css/CHANGELOG.md).
+For a detailed record of changes, new features, and fixes in each version, see our [`CHANGELOG.md`](https://github.com/marcmarine/varvara-js/blob/main/packages/css/CHANGELOG.md).
 
 ## Contributing
 
