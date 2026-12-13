@@ -117,11 +117,14 @@ import type {} from 'va-code-block/react'
 
 The component renders inside a shadow root. Its internal elements are exposed as parts that you can style with `::part()`:
 
-| Part          | Element                                                      |
-| ------------- | ------------------------------------------------------------ |
-| `card`        | The outer container.                                         |
-| `pre-content` | The `<pre>` that holds the highlighted code.                 |
-| `select`      | The language select, shown when there are several blocks.    |
+| Part              | Element                                                       |
+| ----------------- | ------------------------------------------------------------- |
+| `card`            | The outer container.                                          |
+| `pre-content`     | The `<pre>` that holds the highlighted code.                  |
+| `select`          | The language select, shown when there are several blocks.     |
+| `actions`         | The bar below the code with the language and the copy button. |
+| `language-button` | The language label, shown when there is a single block.       |
+| `copy-button`     | The copy button.                                              |
 
 ```css
 va-code-block::part(pre-content) {

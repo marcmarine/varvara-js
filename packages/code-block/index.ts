@@ -134,10 +134,12 @@ class CodeBlock extends BaseElement {
 
     const actions = document.createElement('div')
     actions.setAttribute('class', 'va-card__actions')
+    actions.setAttribute('part', 'actions')
 
     this.languageButton = document.createElement('button')
     this.languageButton.setAttribute('class', 'va-button')
     this.languageButton.setAttribute('tabindex', '-1')
+    this.languageButton.setAttribute('part', 'language-button')
     actions.appendChild(this.languageButton)
 
     this.languageSelect = document.createElement('select')
@@ -150,6 +152,7 @@ class CodeBlock extends BaseElement {
 
     this.copyButton = document.createElement('button')
     this.copyButton.setAttribute('class', 'va-button va-button--action')
+    this.copyButton.setAttribute('part', 'copy-button')
     this.copyButton.textContent = CodeBlock.COPY_BUTTON_TEXT
     actions.appendChild(this.copyButton)
 
